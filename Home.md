@@ -9,4 +9,4 @@ If you want to setup the library, Go to [SETUP.md](https://github.com/NotHalls/T
 ### Requirments:
 on top of a Docs file tells you what you need to know before continuing to the rest of that specific file.
 
-### More Comming Later :)
+Yea.. That's it for now
