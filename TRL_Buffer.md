@@ -8,7 +8,7 @@ Well, you are still required to `Destroy` the buffer and shit when you are done 
 
 # The Data Structure
 This is the structure of `TRL_Buffer`
-```cpp
+```c
 {
   void *Raw
   unsigned long long (size_t) Size
@@ -22,7 +22,7 @@ This is the structure of `TRL_Buffer`
 # How To Use
 ***NOTE:*** You can refer to `Include/Buffer.h` to know more about the functions.
 ## First, you need to create a buffer by using `TRL_Buffer_Create`
-```cpp
+```c
 TRL_Buffer *buffer = TRL_Buffer_Create(TRL_DataType, size);
 ```
 That will create the buffer and return the pointer to that buffer.
@@ -38,7 +38,7 @@ Tho TRL handles all the hassle to dynamically allocate memory, it doesn't automa
 This is where you come in and do it yourself.
 
 Example:
-```cpp
+```c
 TRL_Buffer_Destroy(buffer);
 ```
 Thats it, it will `free` the `buffer` from memory.
@@ -48,7 +48,7 @@ Used to read something from a buffer.\
 The function will give you a `void*` which is the location of the index you specify in the TRL_Buffer_Read function.
 
 Example:
-```cpp
+```c
 int returnValue = *(int *)TRL_Buffer_Read(buffer, 0);
 ```
 This code snippet will get the value from index 0 in `buffer` and convert it into an `int*` and dereference it. This dereferenced value goes into the returnValue.
@@ -62,14 +62,14 @@ To make this a little easy on yourself you can name the buffer variables like th
 
 ## TRL_Buffer_Write
 TRL_Buffer_Write is a function that just pushes a new value into the buffer at the end
-```cpp
+```c
 TRL_Buffer_Write(TRL_Buffer*, void*);
 ```
 Here, the first param is the buffer you need to pass the value into.\
 And the second param is the data you need to pass in.\
 
 Now it is a bit tricky to pass in an `RValue` so this is an example if we consider the above created buffer:
-```cpp
+```c
 TRL_Buffer_Write(buffer, (int){10});
 ```
 This passes in the value 10 into the buffer.\
@@ -80,7 +80,7 @@ This funtion is like Write but it will replace the value at a specified index.\
 So if you have a buffer with 2 (0 and 1) elements and you WriteAt index 0, it will replace the value at index 0 with the newly given value inside the WriteAt function.
 
 Example:
-```cpp
+```c
 TRL_Buffer_Write(buffer, &(int){69});
 TRL_Buffer_Write(buffer, &(int){96});
 
@@ -92,7 +92,7 @@ This will change the value at index 0 which is 69 to 6969.
 This function removes a value at specified index.\
 
 Example:
-```cpp
+```c
 TRL_Buffer_Write(buffer, &(int){19});
 TRL_Buffer_Write(buffer, &(int){29});
 TRL_Buffer_Write(buffer, &(int){39})
@@ -108,7 +108,7 @@ This is a basic function that multiplies the `TRL_BufferSize` with `TRL_BufferTy
 This is a `#define` that returns the `TRL_BufferRaw` in the data type you provide.
 
 Example:
-```cpp
+```c
 int *data = TRL_Buffer_GetDataInType(buffer, int);
 ```
 This will return the `Raw` inside a `TRL_Buffer` as an `int*`.\
