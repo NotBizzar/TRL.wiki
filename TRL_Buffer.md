@@ -1,5 +1,5 @@
 # Requirments
-[TRL_DataTypes](TRL_DataTypes.md)
+[TRL_DataTypes](https://github.com/NotBizzar/TRL/wiki/TRL_DataTypes)
 
 # Definition
 TRL_Buffer is a `dynamic array` in C. Like an `std::vector<>` in C++.\
